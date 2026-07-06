@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSA Manager</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>HSA Manager</h1>
+    <p class="subtitle">Track receipts and see how much you can withdraw tax-free right now.</p>
+  </header>
+
+  <section class="summary-cards">
+    <div class="card highlight">
+      <span class="label">Tax-free withdrawal capacity</span>
+      <span id="capacity" class="value">$0.00</span>
+      <span class="hint">Sum of qualified expenses you haven't reimbursed yourself for yet</span>
+    </div>
+    <div class="card">
+      <span class="label">Total qualified expenses</span>
+      <span id="totalQualified" class="value">$0.00</span>
+    </div>
+    <div class="card">
+      <span class="label">Already reimbursed</span>
+      <span id="totalReimbursed" class="value">$0.00</span>
+    </div>
+  </section>
+
+  <section class="add-receipt">
+    <h2>Add a receipt</h2>
+    <form id="receiptForm">
+      <div class="form-row">
+        <label>Date
+          <input type="date" name="date" required>
+        </label>
+        <label>Merchant
+          <input type="text" name="merchant" placeholder="CVS Pharmacy" required>
+        </label>
+        <label>Receipt file (optional)
+          <input type="file" name="file" accept="image/*,.pdf">
+        </label>
+      </div>
+      <div class="form-row">
+        <button type="button" id="scanBtn">Scan receipt with Claude</button>
+        <span id="scanStatus" class="hint"></span>
+      </div>
+
+      <div class="items-section">
+        <div class="items-header">
+          <h3>Line items</h3>
+          <button type="button" id="addItemBtn">+ Add item</button>
+        </div>
+        <p class="hint">A single receipt can mix qualified and non-qualified items (e.g. bandages vs. groceries) &mdash; each item counts on its own.</p>
+        <div id="itemRows"></div>
+      </div>
+
+      <div class="form-row">
+        <label class="notes">Notes
+          <input type="text" name="notes" placeholder="Optional">
+        </label>
+      </div>
+      <button type="submit">Add receipt</button>
+    </form>
+  </section>
+
+  <section class="receipts">
+    <div class="receipts-header">
+      <h2>Receipts</h2>
+      <div class="filters">
+        <button class="filter-btn active" data-status="all">All</button>
+        <button class="filter-btn" data-status="available">Available to withdraw</button>
+        <button class="filter-btn" data-status="reimbursed">Reimbursed</button>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Date</th>
+          <th>Merchant</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Qualified subtotal</th>
+          <th>Status</th>
+          <th>Receipt</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="receiptRows"></tbody>
+    </table>
+    <p id="emptyState" class="empty-state" hidden>No receipts yet. Add your first one above.</p>
+  </section>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
